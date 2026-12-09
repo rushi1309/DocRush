@@ -3,7 +3,7 @@
     <fullName>Brand__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description
-    >The Portwood Brand that documents generated from this template send as. When set, signature emails for requests generated from this template use this brand's Org-Wide Email Address, logo, color, and company name ahead of the org-wide Signature Settings default (#369). Blank behaves exactly as before this field existed.</description>
+    >The DocRush Brand that documents generated from this template send as. When set, signature emails for requests generated from this template use this brand's Org-Wide Email Address, logo, color, and company name ahead of the org-wide Signature Settings default (#369). Blank behaves exactly as before this field existed.</description>
     <externalId>false</externalId>
     <label>Sending Brand</label>
     <referenceTo>DocGen_Brand__c</referenceTo>

@@ -113,7 +113,7 @@ import TYPE_FIELD from '@salesforce/schema/DocGen_Template__c.Type__c';
 import DOCGEN_VERSION_OBJECT from '@salesforce/schema/DocGen_Template_Version__c';
 import VERSION_TYPE_FIELD from '@salesforce/schema/DocGen_Template_Version__c.Type__c';
 import BASE_OBJECT_FIELD from '@salesforce/schema/DocGen_Template__c.Base_Object_API__c';
-// #369 — which Portwood Brand this template's signature emails use
+// #369 — which DocRush Brand this template's signature emails use
 import BRAND_FIELD from '@salesforce/schema/DocGen_Template__c.Brand__c';
 import QUERY_CONFIG_FIELD from '@salesforce/schema/DocGen_Template__c.Query_Config__c';
 import DESC_FIELD from '@salesforce/schema/DocGen_Template__c.Description__c';
@@ -484,7 +484,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
     editTemplateId;
     editTemplateName;
     editTemplateCategory;
-    // #369 — which Portwood Brand this template's signature emails use
+    // #369 — which DocRush Brand this template's signature emails use
     @track editTemplateBrand = '';
     @track brandOptions = [];
     @track editTemplateType;
@@ -1490,7 +1490,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
             // CxSAST: CSRF protection handled by Salesforce Aura/LWC framework
             const count = await createSampleTemplates();
             this.showToast(
-                'Welcome to Portwood!',
+                'Welcome to DocRush!',
                 count + ' sample templates installed. Open any template to see how merge tags work.',
                 'success'
             );
@@ -4712,7 +4712,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
     /**
      * Names EVERY field that needs the value, not just the first one (#303).
      *
-     * The old message named only "Portwood Template > Type". Saving also writes
+     * The old message named only "DocRush Template > Type". Saving also writes
      * the version record's own restricted Type picklist, so an admin who did
      * exactly what the message said still hit
      * "Type: bad value for restricted picklist field: Canvas" on save.
@@ -4724,10 +4724,10 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
 
         const fields = [];
         if (onTemplate.length) {
-            fields.push('Portwood Template > Type');
+            fields.push('DocRush Template > Type');
         }
         if (onVersion.length) {
-            fields.push('Portwood Template Version > Type');
+            fields.push('DocRush Template Version > Type');
         }
 
         return (
@@ -4755,14 +4755,14 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
         if (this.missingTypeValues.length && tmplApi) {
             links.push({
                 objectApiName: tmplApi,
-                label: 'Portwood Template > Type',
+                label: 'DocRush Template > Type',
                 url: base + tmplApi + '/FieldsAndRelationships/view'
             });
         }
         if (this.missingVersionTypeValues.length && versApi) {
             links.push({
                 objectApiName: versApi,
-                label: 'Portwood Template Version > Type',
+                label: 'DocRush Template Version > Type',
                 url: base + versApi + '/FieldsAndRelationships/view'
             });
         }
@@ -5080,13 +5080,13 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
             } else if (
                 /INSUFFICIENT_ACCESS|FIELD_INTEGRITY|not writeable|INVALID_FIELD_FOR_INSERT_UPDATE/i.test(detail)
             ) {
-                hint = ' — Check that the Portwood Admin permission set is assigned to your user.';
+                hint = ' — Check that the DocRush Admin permission set is assigned to your user.';
             } else if (/DUPLICATE_VALUE/i.test(detail)) {
                 hint = ' — The API Name is already used by another template. Change it and retry.';
             }
             this.showToast('Could not create template', detail + hint, 'error', 'sticky');
             // eslint-disable-next-line no-console
-            console.error('Portwood createTemplate failed', error);
+            console.error('DocRush createTemplate failed', error);
         }
     }
 
@@ -5116,14 +5116,14 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
     _missingTypeFieldsForValue(value) {
         const fields = [];
         if (this._orgTypeValues && this._orgTypeValues.length && !this._orgTypeValues.includes(value)) {
-            fields.push('Portwood Template > Type');
+            fields.push('DocRush Template > Type');
         }
         if (
             this._orgVersionTypeValues &&
             this._orgVersionTypeValues.length &&
             !this._orgVersionTypeValues.includes(value)
         ) {
-            fields.push('Portwood Template Version > Type');
+            fields.push('DocRush Template Version > Type');
         }
         return fields;
     }
@@ -5337,7 +5337,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
             // Basic validation
             const parsed = JSON.parse(jsonStr);
             if (!parsed.template || !parsed.docgenExportVersion) {
-                this.showToast('Invalid File', 'This file is not a valid Portwood export.', 'error');
+                this.showToast('Invalid File', 'This file is not a valid DocRush export.', 'error');
                 return;
             }
             // CxSAST: CSRF protection handled by Salesforce Aura/LWC framework
@@ -6091,7 +6091,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
                 // Preserve the original image if the source is no longer
                 // readable. This keeps unrelated template edits saveable.
                 // eslint-disable-next-line no-console
-                console.warn('Portwood: rich-text ' + (region || 'chrome') + ' image migration failed', error);
+                console.warn('DocRush: rich-text ' + (region || 'chrome') + ' image migration failed', error);
             }
         }
         return rewritten;
@@ -6745,7 +6745,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
                         }
                     }
                 } catch (imgErr) {
-                    console.warn('Portwood admin: Failed to fetch image CV ' + cvId, imgErr);
+                    console.warn('DocRush admin: Failed to fetch image CV ' + cvId, imgErr);
                 }
             }
         }
@@ -6766,7 +6766,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
                         }
                     }
                 } catch (urlErr) {
-                    console.warn('Portwood admin: rich text image extract failed for ' + url, urlErr);
+                    console.warn('DocRush admin: rich text image extract failed for ' + url, urlErr);
                 }
             }
         }
@@ -6887,7 +6887,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
             }
         } catch (err) {
             // eslint-disable-next-line no-console
-            console.warn('Portwood size guard failed (continuing):', err);
+            console.warn('DocRush size guard failed (continuing):', err);
         }
 
         this.showToast('Success', 'File Uploaded: ' + file.name, 'success');
@@ -9788,7 +9788,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
             // Was silently swallowed, which hid the handles never rendering at all.
             // Still non-fatal, but no longer invisible.
             // eslint-disable-next-line no-console
-            console.warn('Portwood: table overlay failed', e);
+            console.warn('DocRush: table overlay failed', e);
         }
     };
     _overlayLastRun = 0;
@@ -16385,7 +16385,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
                 if (!stored) {
                     this.showToast(
                         'Re-upload to change the wash',
-                        'This watermark was uploaded before Portwood started keeping the original, so the opacity is baked in. Upload the image again to apply ' +
+                        'This watermark was uploaded before DocRush started keeping the original, so the opacity is baked in. Upload the image again to apply ' +
                             pct +
                             '%.',
                         'warning'
@@ -16581,7 +16581,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
         try {
             const ChartCtor = await this._ensureChartJsForAdmin();
             if (!ChartCtor) {
-                console.warn('Portwood admin: Chart.js did not expose window.Chart; using the Apex chart path.');
+                console.warn('DocRush admin: Chart.js did not expose window.Chart; using the Apex chart path.');
             }
             if (ChartCtor) {
                 const clientResult = await prepareChartsClientSide({ templateId, recordId, ChartCtor });
@@ -16590,7 +16590,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
                 }
             }
         } catch (e) {
-            console.warn('Portwood admin: client-side chart path failed; using Apex chart path', e);
+            console.warn('DocRush admin: client-side chart path failed; using Apex chart path', e);
         }
 
         try {
@@ -16615,12 +16615,12 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
                         cvIds.push(cvId);
                     }
                 } catch (chartErr) {
-                    console.warn('Portwood admin: chart prep failed for signature ' + req.signature, chartErr);
+                    console.warn('DocRush admin: chart prep failed for signature ' + req.signature, chartErr);
                 }
             }
             return { map, cvIds };
         } catch (e) {
-            console.warn('Portwood admin: prepareChartImages failed; charts will text-fallback', e);
+            console.warn('DocRush admin: prepareChartImages failed; charts will text-fallback', e);
             return { map: {}, cvIds: [] };
         }
     }
@@ -16640,7 +16640,7 @@ export default class DocGenAdmin extends NavigationMixin(LightningElement) {
         try {
             await deleteChartImages({ cvIds });
         } catch (cleanupErr) {
-            console.warn('Portwood admin: chart CV cleanup failed', cleanupErr);
+            console.warn('DocRush admin: chart CV cleanup failed', cleanupErr);
         }
     }
 }

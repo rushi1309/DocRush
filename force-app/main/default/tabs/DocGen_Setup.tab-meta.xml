@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Portwood Setup Wizard</description>
-    <label>Portwood Setup</label>
+    <description>DocRush Setup Wizard</description>
+    <label>DocRush Setup</label>
     <lwcComponent>docGenSetupWizard</lwcComponent>
     <motif>Custom108: TV Widescreen</motif>
 </CustomTab>

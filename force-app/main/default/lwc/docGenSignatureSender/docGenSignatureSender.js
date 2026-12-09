@@ -94,7 +94,7 @@ export default class DocGenSignatureSender extends NavigationMixin(LightningElem
     get modalTitle() {
         if (this.showSourceChooser) return 'New signature request';
         if (this.isComplete) return 'Signature request created';
-        return this.source === 'templates' ? 'Prepare a Portwood template' : 'Prepare your PDF';
+        return this.source === 'templates' ? 'Prepare a DocRush template' : 'Prepare your PDF';
     }
     async refreshRequests() {
         try {

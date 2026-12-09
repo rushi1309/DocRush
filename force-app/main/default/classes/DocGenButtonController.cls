@@ -2,7 +2,7 @@
  * DocGenButtonController
  * -----------------------
  * Backs the docGenButton quick action. Resolves a pre-configured template from the
- * DocGen_Button__mdt custom metadata type, generates the document through the Portwood
+ * DocGen_Button__mdt custom metadata type, generates the document through the DocRush
  * service layer, and returns the file to the browser for download (and, optionally,
  * attaches it to the record).
  *
@@ -61,7 +61,7 @@ public with sharing class DocGenButtonController {
         public String errorMessage;
     }
 
-    /** Default generator: delegates to the Portwood service layer. */
+    /** Default generator: delegates to the DocRush service layer. */
     public class ServiceGenerator implements Generator {
         public GenResult generate(GenRequest r) {
             GenResult out = new GenResult();
@@ -80,7 +80,7 @@ public with sharing class DocGenButtonController {
                 out.contentDocumentId = contentDocumentId;
                 out.success = (contentDocumentId != null);
                 if (!out.success) {
-                    out.errorMessage = 'Portwood did not return a document.';
+                    out.errorMessage = 'DocRush did not return a document.';
                 }
             } catch (Exception e) {
                 out.success = false;
@@ -220,7 +220,7 @@ public with sharing class DocGenButtonController {
             DocGen_Button__mdt cfg = getConfig(configDeveloperName);
             if (cfg == null) {
                 throw new DocGenButtonException(
-                    'No active Portwood Button configuration named "' + configDeveloperName + '".'
+                    'No active DocRush Button configuration named "' + configDeveloperName + '".'
                 );
             }
             // Enforce the object + record-type match here too — getButtons hides a
@@ -228,13 +228,13 @@ public with sharing class DocGenButtonController {
             // filter alone can be bypassed.
             if (normalizeActionType(cfg.Action_Type__c) != 'Document') {
                 throw new DocGenButtonException(
-                    'Portwood Button "' + configDeveloperName + '" is not a document-generation button.'
+                    'DocRush Button "' + configDeveloperName + '" is not a document-generation button.'
                 );
             }
             String recObject = recordId.getSObjectType().getDescribe().getName();
             if (String.isNotBlank(cfg.Object_API_Name__c) && cfg.Object_API_Name__c != recObject) {
                 throw new DocGenButtonException(
-                    'Portwood Button "' +
+                    'DocRush Button "' +
                         configDeveloperName +
                         '" is configured for ' +
                         cfg.Object_API_Name__c +
@@ -245,12 +245,12 @@ public with sharing class DocGenButtonController {
             }
             if (!matchesRecordType(cfg, recordTypeDevName(recordId))) {
                 throw new DocGenButtonException(
-                    'Portwood Button "' + configDeveloperName + '" is not available for this record\'s record type.'
+                    'DocRush Button "' + configDeveloperName + '" is not available for this record\'s record type.'
                 );
             }
             if (String.isBlank(cfg.Template_Id__c) && String.isBlank(cfg.Template_API_Name__c)) {
                 throw new DocGenButtonException(
-                    'Portwood Button "' +
+                    'DocRush Button "' +
                         configDeveloperName +
                         '" has no template configured. Set Template Id or Template API Name.'
                 );
@@ -262,11 +262,11 @@ public with sharing class DocGenButtonController {
                     templateId = (Id) cfg.Template_Id__c;
                 } catch (Exception idEx) {
                     throw new DocGenButtonException(
-                        'Portwood Button "' +
+                        'DocRush Button "' +
                             configDeveloperName +
                             '" has an invalid Template Id (' +
                             cfg.Template_Id__c +
-                            '). Set it to a Portwood Template record Id, or use Template API Name.'
+                            '). Set it to a DocRush Template record Id, or use Template API Name.'
                     );
                 }
             } else {
@@ -524,7 +524,7 @@ public with sharing class DocGenButtonController {
             msg.setSubject(stripHtml(subject));
             msg.setHtmlBody(body);
             msg.setFileAttachments(new List<Messaging.EmailFileAttachment>{ attachment });
-            // Send from the sender the admin configured for Portwood when there is one; otherwise
+            // Send from the sender the admin configured for DocRush when there is one; otherwise
             // as the running user. Never guess an org-wide address the admin did not choose.
             Id configuredSenderId = configuredOrgWideEmailAddressId();
             if (configuredSenderId != null) {
@@ -721,18 +721,18 @@ public with sharing class DocGenButtonController {
         DocGen_Button__mdt cfg = getConfig(configDeveloperName);
         if (cfg == null) {
             throw new DocGenButtonException(
-                'No active Portwood Button configuration named "' + configDeveloperName + '".'
+                'No active DocRush Button configuration named "' + configDeveloperName + '".'
             );
         }
         if (normalizeActionType(cfg.Action_Type__c) != normalizeActionType(actionType)) {
             throw new DocGenButtonException(
-                'Portwood Button "' + configDeveloperName + '" is not a ' + actionType + ' button.'
+                'DocRush Button "' + configDeveloperName + '" is not a ' + actionType + ' button.'
             );
         }
         String recObject = recordId.getSObjectType().getDescribe().getName();
         if (String.isNotBlank(cfg.Object_API_Name__c) && cfg.Object_API_Name__c != recObject) {
             throw new DocGenButtonException(
-                'Portwood Button "' +
+                'DocRush Button "' +
                     configDeveloperName +
                     '" is configured for ' +
                     cfg.Object_API_Name__c +
@@ -743,7 +743,7 @@ public with sharing class DocGenButtonController {
         }
         if (!matchesRecordType(cfg, recordTypeDevName(recordId))) {
             throw new DocGenButtonException(
-                'Portwood Button "' + configDeveloperName + '" is not available for this record\'s record type.'
+                'DocRush Button "' + configDeveloperName + '" is not available for this record\'s record type.'
             );
         }
         if (
@@ -752,7 +752,7 @@ public with sharing class DocGenButtonController {
             String.isBlank(cfg.Template_API_Name__c)
         ) {
             throw new DocGenButtonException(
-                'Portwood Button "' +
+                'DocRush Button "' +
                     configDeveloperName +
                     '" has no template configured. Set Template Id or Template API Name.'
             );
@@ -783,11 +783,11 @@ public with sharing class DocGenButtonController {
                 return (Id) cfg.Template_Id__c;
             } catch (Exception idEx) {
                 throw new DocGenButtonException(
-                    'Portwood Button "' +
+                    'DocRush Button "' +
                         configDeveloperName +
                         '" has an invalid Template Id (' +
                         cfg.Template_Id__c +
-                        '). Set it to a Portwood Template record Id, or use Template API Name.'
+                        '). Set it to a DocRush Template record Id, or use Template API Name.'
                 );
             }
         }
@@ -878,7 +878,7 @@ public with sharing class DocGenButtonController {
                 } catch (Exception ignored) {
                     System.debug(
                         LoggingLevel.DEBUG,
-                        'Ignoring invalid Portwood Button template id: ' + ignored.getMessage()
+                        'Ignoring invalid DocRush Button template id: ' + ignored.getMessage()
                     );
                 }
             } else if (String.isNotBlank(cfg.Template_API_Name__c)) {
@@ -913,7 +913,7 @@ public with sharing class DocGenButtonController {
                 }
             }
         } catch (Exception e) {
-            System.debug(LoggingLevel.DEBUG, 'Portwood Button template name lookup skipped: ' + e.getMessage());
+            System.debug(LoggingLevel.DEBUG, 'DocRush Button template name lookup skipped: ' + e.getMessage());
         }
         return out;
     }
@@ -942,7 +942,7 @@ public with sharing class DocGenButtonController {
     }
 
     /**
-     * The org-wide sender an admin explicitly chose for Portwood emails
+     * The org-wide sender an admin explicitly chose for DocRush emails
      * (DocGen_Settings__c.Signature_OWA_Id__c, the same setting the signature and email-template
      * senders use), and only if it is still verified. Null means "send as the running user".
      */

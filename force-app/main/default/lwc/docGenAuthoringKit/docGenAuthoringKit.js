@@ -9,7 +9,7 @@
  *    HTML template body with the author's real merge fields injected, ready
  *    to save as v1 and generate on first click.
  *  - buildAiPrompt(shape, options) — assembles a copy-paste LLM prompt with
- *    the full Portwood tag cheat sheet, the Flying Saucer rendering constraints,
+ *    the full DocRush tag cheat sheet, the Flying Saucer rendering constraints,
  *    and the template's actual schema.
  *
  * Every starter obeys the Flying Saucer envelope: CSS 2.1 only (no flex/grid/
@@ -213,7 +213,7 @@ ${detailRows(detailFields)}
     </table>
 ${sections}
 
-    <div class="footer-note">Generated with Portwood &#8226; {Today:MM/dd/yyyy}</div>`;
+    <div class="footer-note">Generated with DocRush &#8226; {Today:MM/dd/yyyy}</div>`;
     return docShell('Record Report', inner);
 }
 
@@ -424,7 +424,7 @@ export const STARTERS = [
         key: 'agreement',
         label: 'Agreement (Signature-ready)',
         icon: 'utility:signature',
-        description: 'Numbered terms with a two-party e-signature block wired to Portwood signature tags.'
+        description: 'Numbered terms with a two-party e-signature block wired to DocRush signature tags.'
     },
     {
         key: 'certificate',
@@ -497,7 +497,7 @@ export function buildAiPrompt(shape, options) {
     const opts = options || {};
     const lines = [];
     lines.push(
-        'You are writing an HTML document template for Portwood, a native Salesforce document-generation package. The template is a single self-contained HTML file. Portwood replaces {merge tags} with Salesforce record data, then renders the HTML to PDF with the Flying Saucer engine.'
+        'You are writing an HTML document template for DocRush, a native Salesforce document-generation package. The template is a single self-contained HTML file. DocRush replaces {merge tags} with Salesforce record data, then renders the HTML to PDF with the Flying Saucer engine.'
     );
     lines.push('');
     lines.push('HARD RENDERING CONSTRAINTS (Flying Saucer = CSS 2.1 plus a small CSS 3 subset):');
@@ -506,7 +506,7 @@ export function buildAiPrompt(shape, options) {
         '- NEVER use: flexbox, grid, gap, calc(), CSS variables, linear-gradient or any gradient, position:sticky, transforms. They are silently ignored and the layout collapses.'
     );
     lines.push(
-        '- Use solid hex fills. For print, use Helvetica, Times or Courier, or a copied approved Portwood font tag in an inline style. Remote web fonts do not load.'
+        '- Use solid hex fills. For print, use Helvetica, Times or Courier, or a copied approved DocRush font tag in an inline style. Remote web fonts do not load.'
     );
     lines.push(
         "- No <svg> and no JavaScript — they are dropped. Images must be <img> with regular src URLs; don't invent image URLs."
@@ -572,7 +572,7 @@ export function buildAiPrompt(shape, options) {
         '- Barcodes & QR codes (rendered server-side — no fonts, no external services, no <img> of your own): {*FieldName} = Code 128 barcode of the field value; {*FieldName:code128:300x80} = Code 128 sized 300x80px; {*FieldName:qr} = QR code; {*FieldName:qr:200} = QR at 200px. {*FieldName:code39:300x80} prints a Code 39 label. QR handles URLs and long text and survives low print quality best; Code 128 suits short IDs and serials. Place the tag alone in its own cell/block with white space around it — do not shrink below the default or scanners will struggle. Any queried field works, e.g. {*Id}, {*Name}, {*Tracking_Number__c}.'
     );
     lines.push(
-        '- Charts — ONE-LINE TAG, this is the path to use: {Chart:RelationshipName:FieldToGroupBy:style:opt=value&opt=value}, on its own line as a block-level element. Portwood aggregates the child records server-side and renders it as a real image, when the entry point prepares a PNG. Without a prepared PNG, HTML-to-PDF supports CSS bar, stacked, clustered and pivot. Inline SVG is browser-only. Excel does not embed chart tags. Styles: bar (horizontal, best for long labels), column (vertical), pie, donut, line, area, and the cross-tab styles stacked, clustered, pivot (these three require both groupBy= and colSort=). Default style is bar. Modifiers, joined with &: title=Text (header drawn above the chart), width=420, height=240, colors=#1e40af,#b91c1c (6-char hex, cycles), groupBy=SecondField__c (second dimension), colSort=A,B,C (column order), where=SOQL fragment, split=; (multi-select field). Examples: {Chart:Survey_Responses__r:Answer__c:bar:title=Responses by Answer} and {Chart:Survey_Responses__r:Answer__c:stacked:groupBy=Location__c&title=Answer by Location}. Inside a {#Rel} loop the chart’s relationship resolves against the record being iterated, giving one chart per row.'
+        '- Charts — ONE-LINE TAG, this is the path to use: {Chart:RelationshipName:FieldToGroupBy:style:opt=value&opt=value}, on its own line as a block-level element. DocRush aggregates the child records server-side and renders it as a real image, when the entry point prepares a PNG. Without a prepared PNG, HTML-to-PDF supports CSS bar, stacked, clustered and pivot. Inline SVG is browser-only. Excel does not embed chart tags. Styles: bar (horizontal, best for long labels), column (vertical), pie, donut, line, area, and the cross-tab styles stacked, clustered, pivot (these three require both groupBy= and colSort=). Default style is bar. Modifiers, joined with &: title=Text (header drawn above the chart), width=420, height=240, colors=#1e40af,#b91c1c (6-char hex, cycles), groupBy=SecondField__c (second dimension), colSort=A,B,C (column order), where=SOQL fragment, split=; (multi-select field). Examples: {Chart:Survey_Responses__r:Answer__c:bar:title=Responses by Answer} and {Chart:Survey_Responses__r:Answer__c:stacked:groupBy=Location__c&title=Answer by Location}. Inside a {#Rel} loop the chart’s relationship resolves against the record being iterated, giving one chart per row.'
     );
     lines.push(
         '- Charts — hand-authored fallback, use ONLY when the one-line tag cannot produce the layout asked for: {#ChartBucket:Rel:Field} {key} {count} {percent} {/ChartBucket} groups child records by Field and repeats the body per bucket, so you style it yourself as CSS bars (a <div> whose width uses {percent}). Keep it CSS-only; no SVG or canvas.'
@@ -590,7 +590,7 @@ export function buildAiPrompt(shape, options) {
         '- E-signature placeholders (only if asked for a signable document): {@Signature_RoleName:1:Full}, {@Signature_RoleName:1:Initials}, {@Signature_RoleName:1:Date}, {@Signature_RoleName:1:DatePick}. Role is any string (underscores become spaces), then the signing order, then the type. Add :inline as a final suffix for a compact in-place mark instead of a stamp card. When the number of signers varies, use the {#Signatures} ... {/Signatures} loop instead of fixed role tags.'
     );
     lines.push(
-        '- Put each signature placement directly in the main template body. Portwood discovers signing fields before expanding shared snippets. Use the snippet for shared wording and record data, then put signature, initials and date tags alongside it in the template. Remove duplicate placement tags from the shared fragment.'
+        '- Put each signature placement directly in the main template body. DocRush discovers signing fields before expanding shared snippets. Use the snippet for shared wording and record data, then put signature, initials and date tags alongside it in the template. Remove duplicate placement tags from the shared fragment.'
     );
     lines.push('');
     lines.push(
@@ -644,7 +644,7 @@ export function buildAiPrompt(shape, options) {
         }
         lines.push('');
         // #248 — the single most common thing an LLM gets wrong when generating a
-        // Portwood template: it puts the loop tags on their own lines wrapping the
+        // DocRush template: it puts the loop tags on their own lines wrapping the
         // <table>, which repeats the whole table instead of the row.
         lines.push('REPEATING TABLES — READ THIS TWICE, IT IS THE MOST COMMON MISTAKE:');
         lines.push(
@@ -1137,7 +1137,7 @@ export function buildBlockPalette(shape) {
             '<td style="width: 48%; vertical-align: bottom">{@Signature_Company_Representative:2:Full}' +
             '<div style="border-top: 1pt solid #333333; margin-top: 4pt; padding-top: 3pt; color: #666666; font-size: 9pt">Company &#8226; Date: {@Signature_Company_Representative:2:Date}</div></td>' +
             '</tr></table>\n',
-        title: 'E-signature areas for both parties, wired to Portwood signing'
+        title: 'E-signature areas for both parties, wired to DocRush signing'
     });
     // Special characters — the UserGuide set, all covered by the PDF
     // engine's Arial Unicode fallback. Text glyphs only: color emoji

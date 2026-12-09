@@ -7,7 +7,7 @@ global with sharing class DocGenBulkFlowAction { // NOPMD AvoidGlobalModifier â€
     global class Request {
         @InvocableVariable(
             label='Template ID'
-            description='The Portwood Template record ID. Provide this OR Template API Name.'
+            description='The DocRush Template record ID. Provide this OR Template API Name.'
         )
         global Id templateId;
 

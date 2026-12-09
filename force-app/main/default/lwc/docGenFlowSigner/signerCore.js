@@ -312,7 +312,7 @@ export function cropRect(b, pad, canvasW, canvasH, minW = 48, minH = 24) {
 /**
  * The signing page exports its whole fixed 440x150 pad, so every drawn mark it makes is about 3:1, and the
  * stamp card sizes itself from the image's aspect ratio. A tight crop of a wide, flat stroke can be 10:1,
- * which made the card run off the right edge of the page (measured: its "Portwood" brand landed at x=607 on
+ * which made the card run off the right edge of the page (measured: its "DocRush" brand landed at x=607 on
  * a 612 pt page). So the cropped ink is exported centered on a canvas of exactly this aspect: card
  * dimensions match the original's, and the ink fills the card better.
  */
@@ -762,7 +762,7 @@ export async function compositeSignedPdf({
     }
 
     // A stamp card: brand border, the ink (drawn image or typed text in the oblique "signature"
-    // font), and a "<labelLine> · Portwood" footer. It grows into whichever side of the field
+    // font), and a "<labelLine> · DocRush" footer. It grows into whichever side of the field
     // line has more whitespace so it never covers body text above or a label below.
     function drawStampCard(page, ink, rect, sigH, labelLine) {
         const blue = rgb(0.13, 0.36, 0.62);
@@ -778,7 +778,7 @@ export async function compositeSignedPdf({
         }
         const labelSize = 6.5;
         const brandSize = 6;
-        const brandTxt = 'Portwood';
+        const brandTxt = 'DocRush';
         const labelW = helv.widthOfTextAtSize(labelLine, labelSize);
         const brandW = helvBold.widthOfTextAtSize(brandTxt, brandSize);
         const accent = 3;

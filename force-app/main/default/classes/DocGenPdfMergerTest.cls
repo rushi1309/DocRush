@@ -1,5 +1,5 @@
 /**
- * DocGenPdfMerger — merges Portwood-generated PDFs and pads odd-length documents
+ * DocGenPdfMerger — merges DocRush-generated PDFs and pads odd-length documents
  * with a blank page for duplex printing (#382).
  *
  * Fixtures are real Blob.toPdf() output (Flying Saucer / iText) captured from a

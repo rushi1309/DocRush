@@ -4,7 +4,7 @@
     <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
     <description
-    >A reusable sender identity (Org-Wide Email Address, logo, brand color, company name) for a business unit or brand within a single Portwood org. A Portwood Template optionally points at one via Brand__c; the signature-email send path resolves it ahead of the org-wide Signature Settings default (#369).</description>
+    >A reusable sender identity (Org-Wide Email Address, logo, brand color, company name) for a business unit or brand within a single DocRush org. A DocRush Template optionally points at one via Brand__c; the signature-email send path resolves it ahead of the org-wide Signature Settings default (#369).</description>
     <enableActivities>false</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>
@@ -15,12 +15,12 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>Private</externalSharingModel>
-    <label>Portwood Brand</label>
+    <label>DocRush Brand</label>
     <nameField>
         <label>Brand Name</label>
         <type>Text</type>
     </nameField>
-    <pluralLabel>Portwood Brands</pluralLabel>
+    <pluralLabel>DocRush Brands</pluralLabel>
     <searchLayouts />
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

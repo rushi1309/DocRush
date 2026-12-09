@@ -101,7 +101,7 @@
                                             max-length="80"
                                             pattern="[a-zA-Z][a-zA-Z0-9_]*"
                                             message-when-pattern-mismatch="Letters, numbers, and underscores only; must start with a letter."
-                                            field-level-help="Stable key for referencing this template from Flows and Portwood Buttons (Template API Name input). Auto-fills from the name; survives sandbox-to-production deploys, unlike the record Id. Must be unique. Clear it to re-sync with the name."
+                                            field-level-help="Stable key for referencing this template from Flows and DocRush Buttons (Template API Name input). Auto-fills from the name; survives sandbox-to-production deploys, unlike the record Id. Must be unique. Clear it to re-sync with the name."
                                             class="slds-var-m-top_medium"
                                         ></lightning-input>
                                         <lightning-input
@@ -3656,7 +3656,7 @@
                                             max-length="80"
                                             pattern="[a-zA-Z][a-zA-Z0-9_]*"
                                             message-when-pattern-mismatch="Letters, numbers, and underscores only; must start with a letter."
-                                            field-level-help="Stable key for referencing this template from Flows and Portwood Buttons (Template API Name input). Survives sandbox-to-production deploys, unlike the record Id. Must be unique."
+                                            field-level-help="Stable key for referencing this template from Flows and DocRush Buttons (Template API Name input). Survives sandbox-to-production deploys, unlike the record Id. Must be unique."
                                             class="slds-var-m-top_medium"
                                         ></lightning-input>
                                     </div>
@@ -3677,7 +3677,7 @@
                                             value={editTemplateBrand}
                                             options={brandOptions}
                                             onchange={handleEditBrandChange}
-                                            field-level-help="Which Portwood Brand's sender address, logo, and color signature requests from this template use. None uses the org-wide Signature Settings default."
+                                            field-level-help="Which DocRush Brand's sender address, logo, and color signature requests from this template use. None uses the org-wide Signature Settings default."
                                             class="slds-var-m-top_medium"
                                         ></lightning-combobox>
                                     </div>
@@ -3922,7 +3922,7 @@
                                         </lightning-textarea>
                                         <lightning-textarea
                                             label="Required Permission Sets"
-                                            field-level-help="Comma-separated permission set API names (e.g. DocGen_Executive_Templates, DocGen_Finance_Templates). Users need at least ONE assigned to see this template. Blank = visible to all Portwood users."
+                                            field-level-help="Comma-separated permission set API names (e.g. DocGen_Executive_Templates, DocGen_Finance_Templates). Users need at least ONE assigned to see this template. Blank = visible to all DocRush users."
                                             value={editTemplateRequiredPermissionSets}
                                             onchange={handleEditRequiredPermSetsChange}
                                             class="slds-var-m-top_medium"
@@ -5351,7 +5351,7 @@
                                                 label="Copy AI Prompt"
                                                 icon-name="utility:copy"
                                                 onclick={handleCopyEditAiPrompt}
-                                                title="Copies a ready-to-paste prompt (your fields + Portwood tag syntax + PDF layout rules) for Claude / ChatGPT / Gemini / Copilot. Paste the returned HTML into the designer."
+                                                title="Copies a ready-to-paste prompt (your fields + DocRush tag syntax + PDF layout rules) for Claude / ChatGPT / Gemini / Copilot. Paste the returned HTML into the designer."
                                                 class="slds-var-m-left_x-small"
                                             >
                                             </lightning-button>
@@ -5623,7 +5623,7 @@
                 </header>
                 <div class="slds-modal__content slds-var-p-around_large">
                     <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_medium">
-                        Your fields, the Portwood tag syntax and the PDF engine's layout rules are sent automatically —
+                        Your fields, the DocRush tag syntax and the PDF engine's layout rules are sent automatically —
                         the same prompt as <strong>Copy AI Prompt</strong>. Just describe what you want.
                     </p>
 

@@ -68,7 +68,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
 
     /**
      * Retrieves template metadata, file content, and merged record data for client-side processing.
-     * @param templateId The Portwood template record ID
+     * @param templateId The DocRush template record ID
      * @param recordId The source record ID to merge data from
      * @return Map containing record data, template file, type, output format, and title format
      */
@@ -79,11 +79,11 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
         }
 
         // Explicit object-level CRUD check — the documented enforcement signal
-        // gating this admin-only read on the user's Portwood permission set
+        // gating this admin-only read on the user's DocRush permission set
         // assignment.
         if (!Schema.sObjectType.DocGen_Template__c.isAccessible()) {
             throw new DocGenException(
-                'Insufficient access to Portwood templates. Verify Portwood permission set assignment.'
+                'Insufficient access to DocRush templates. Verify DocRush permission set assignment.'
             );
         }
         // SYSTEM_MODE retained for the field read: Query_Config__c, Header/Footer_Html__c,
@@ -204,7 +204,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
      */
     /**
      * Returns template metadata combined with pre-cached record data, skipping per-record SOQL.
-     * @param templateId The Portwood template record ID
+     * @param templateId The DocRush template record ID
      * @param cachedRecordData Pre-loaded record data from bulk cache
      * @return Map containing record data, template file, type, output format, and title format
      */
@@ -474,7 +474,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
     /**
      * Processes a template server-side and returns the document as base64, along with
      * the title, output format, and template type. Used by LWC for download/preview.
-     * @param templateId The Portwood template record ID
+     * @param templateId The DocRush template record ID
      * @param recordId The source record ID
      * @return Map containing base64 document data, title, outputFormat, and templateType
      */
@@ -506,7 +506,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
      * The LWC can fetch RTF images via the browser session and pass them as
      * a map of originalUrl to base64DataUri. This enables DOCX image embedding
      * without server-side HTTP callouts (AppExchange safe).
-     * @param templateId The Portwood template record ID
+     * @param templateId The DocRush template record ID
      * @param recordId The source record ID
      * @param resolvedImages Map of original image URLs to base64 data URIs from the LWC
      * @return Map containing base64 document data, title, outputFormat, and templateType
@@ -563,7 +563,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
      * Returns merged document parts for client-side DOCX assembly.
      * Server merges the XML (lightweight). Client fetches the shell ZIP and images
      * by URL, then assembles the final DOCX — no server-side ZIP, zero heap for large docs.
-     * @param templateId The Portwood template record ID
+     * @param templateId The DocRush template record ID
      * @param recordId The source record ID
      * @return Map containing allXmlParts, imageBase64Map, imageCvIdMap, title, templateType, and isMacroEnabled
      */
@@ -2237,9 +2237,9 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
     }
 
     private static final String TEMPLATE_PICKER_SHARING_MESSAGE =
-        'Unable to load Portwood templates. Ask an admin to verify that at least one active Portwood Template is shared ' +
-        'with you for this object. If Portwood Template sharing is Private, share the template record directly or set ' +
-        'Setup > Sharing Settings > Portwood Template > Default Internal Access to Public Read.';
+        'Unable to load DocRush templates. Ask an admin to verify that at least one active DocRush Template is shared ' +
+        'with you for this object. If DocRush Template sharing is Private, share the template record directly or set ' +
+        'Setup > Sharing Settings > DocRush Template > Default Internal Access to Public Read.';
 
     @TestVisible
     private static String resolveTemplatePickerLoadError(Exception e) {
@@ -2247,7 +2247,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
         if (isInternalUserModeBindError(message)) {
             return TEMPLATE_PICKER_SHARING_MESSAGE;
         }
-        return String.isBlank(message) ? 'Unable to load Portwood templates.' : message;
+        return String.isBlank(message) ? 'Unable to load DocRush templates.' : message;
     }
 
     @TestVisible
@@ -2402,7 +2402,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
                 readableIds.add(template.Id);
             }
         } catch (Exception e) {
-            // If the user cannot read Portwood templates at all, the runner should show none.
+            // If the user cannot read DocRush templates at all, the runner should show none.
             readableIds.clear();
         }
         return readableIds;
@@ -2688,7 +2688,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
     }
 
     /**
-     * Returns all Portwood templates with their latest file attachment info.
+     * Returns all DocRush templates with their latest file attachment info.
      * @return List of all DocGen_Template__c records ordered by category and name
      */
     @AuraEnabled(cacheable=true)
@@ -2728,7 +2728,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
             }
         );
         // #534 — Flatten_PDF__c is checked advisory-only: a field added in an upgrade must
-        // never break the template list for orgs whose users get Portwood access through
+        // never break the template list for orgs whose users get DocRush access through
         // their own permission sets (only the packaged ones gain it automatically).
         DocGenFlsGuard.advisoryAssertAccessible(DocGen_Template__c.sObjectType, new Set<String>{ 'Flatten_PDF__c' });
         /* code-analyzer-suppress ApexFlsViolation */
@@ -3096,7 +3096,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
             if (fields.containsKey('Default_Email_Message__c')) {
                 template.Default_Email_Message__c = (String) fields.get('Default_Email_Message__c');
             }
-            // #369 — Sending Brand: which Portwood Brand this template's signature
+            // #369 — Sending Brand: which DocRush Brand this template's signature
             // emails use. Blank/omitted leaves the org-wide default in effect,
             // exactly as before this field existed.
             if (fields.containsKey('Brand__c')) {
@@ -4747,7 +4747,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
     }
 
     /**
-     * Deletes a Portwood template record.
+     * Deletes a DocRush template record.
      * @param templateId The ID of the template to delete
      */
     @AuraEnabled
@@ -4824,7 +4824,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
 
     /**
      * Returns all version history records for a template, ordered by creation date descending.
-     * @param templateId The Portwood template record ID
+     * @param templateId The DocRush template record ID
      * @return List of DocGen_Template_Version__c records
      */
     @AuraEnabled
@@ -5224,7 +5224,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
      * Unified PDF generation. Uses the same code path as bulk batch generation.
      * For "save" mode: saves PDF to record via DocGenService.generateDocument().
      * For "download" mode: returns base64 PDF via DocGenService.generatePdfBlob().
-     * @param templateId The Portwood template record ID
+     * @param templateId The DocRush template record ID
      * @param recordId The source record ID
      * @param saveToRecord Whether to save the PDF as a file on the record
      * @return Map containing base64 PDF data and title, or saved content document ID
@@ -6254,7 +6254,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
     }
 
     /**
-     * Imports a report's columns and filters as a Portwood query config.
+     * Imports a report's columns and filters as a DocRush query config.
      * Uses the Reports API to describe the report, then normalizes
      * column names to SOQL field API names.
      * @param reportId The Salesforce Report ID to import configuration from
@@ -9189,7 +9189,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
             throw DocGenService.ahe('Expected a ContentVersion Id.');
         }
         if (assetId.getSObjectType() != DocGen_Asset__c.sObjectType) {
-            throw DocGenService.ahe('Expected a Portwood Asset Id.');
+            throw DocGenService.ahe('Expected a DocRush Asset Id.');
         }
         assertImageAsset(assetId);
         DocGenFlsGuard.assertUpdateable(new DocGen_Asset__c(Id = assetId), new Set<String>());
@@ -9334,7 +9334,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
                 LIMIT 1
             ]; // NOPMD ApexCRUDViolation - internal plumbing behind the addAssetVersion guards
             ContentDistribution cd = new ContentDistribution(
-                Name = 'Portwood Asset - ' + (named.isEmpty() ? 'Logo' : named[0].Name),
+                Name = 'DocRush Asset - ' + (named.isEmpty() ? 'Logo' : named[0].Name),
                 ContentVersionId = newLatestCvId,
                 PreferencesAllowViewInBrowser = true,
                 PreferencesLinkLatestVersion = true,
@@ -9346,7 +9346,7 @@ public with sharing class DocGenController { // NOPMD ExcessivePublicCount — c
             /* code-analyzer-suppress ApexFlsViolation */
             Database.insert(cd, AccessLevel.SYSTEM_MODE);
         } catch (Exception e) {
-            System.debug(LoggingLevel.WARN, 'Portwood: asset delivery carry-forward skipped: ' + e.getMessage());
+            System.debug(LoggingLevel.WARN, 'DocRush: asset delivery carry-forward skipped: ' + e.getMessage());
         }
     }
 

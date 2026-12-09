@@ -48,7 +48,7 @@ public with sharing class DocGenAcroFormService {
 
     private static final String UNSUPPORTED_XFA_MESSAGE = 'XFA PDF forms are not supported yet. Use a standard AcroForm PDF with uncompressed field dictionaries.';
     private static final String UNSUPPORTED_OBJECT_STREAM_MESSAGE = 'PDF AcroForm fields are stored in compressed object streams, which are not supported yet.';
-    private static final String FLATTEN_UNREADABLE_MESSAGE = 'Flatten PDF on generation could not read this PDF\'s page structure because it is stored in compressed object streams. Upload the PDF again as a new template version so Portwood can store a server-ready copy, or turn off Flatten PDF on generation for this template.';
+    private static final String FLATTEN_UNREADABLE_MESSAGE = 'Flatten PDF on generation could not read this PDF\'s page structure because it is stored in compressed object streams. Upload the PDF again as a new template version so DocRush can store a server-ready copy, or turn off Flatten PDF on generation for this template.';
     private static final String HELVETICA_FONT_DICT = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
     private static Map<Id, Boolean> flattenByTemplateId = new Map<Id, Boolean>();
 
@@ -332,7 +332,7 @@ public with sharing class DocGenAcroFormService {
                     objectKind +
                     ' object(s): ' +
                     String.join(missing, ', ') +
-                    '. Save this PDF as a new template version so Portwood can store a matching server-ready PDF body.'
+                    '. Save this PDF as a new template version so DocRush can store a matching server-ready PDF body.'
             );
         }
     }

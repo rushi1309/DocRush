@@ -29,7 +29,7 @@
     }
   ],
   "name": "Portwood (Unlocked)",
-  "namespace": "portwoodglobal",
+  "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "66.0",
   "packageAliases": {

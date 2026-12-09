@@ -15,12 +15,12 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>Private</externalSharingModel>
-    <label>Portwood Asset</label>
+    <label>DocRush Asset</label>
     <nameField>
         <label>Asset Name</label>
         <type>Text</type>
     </nameField>
-    <pluralLabel>Portwood Assets</pluralLabel>
+    <pluralLabel>DocRush Assets</pluralLabel>
     <searchLayouts />
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

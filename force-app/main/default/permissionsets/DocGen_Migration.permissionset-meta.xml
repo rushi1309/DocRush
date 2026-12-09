@@ -9,6 +9,6 @@
         <name>Migrate_DocGen_Configuration</name>
     </customPermissions>
     <description
-    >Permit authentication to the Portwood configuration migration REST API. Assign alongside the appropriate Portwood configuration permissions.</description>
-    <label>Portwood Configuration Migration</label>
+    >Permit authentication to the DocRush configuration migration REST API. Assign alongside the appropriate DocRush configuration permissions.</description>
+    <label>DocRush Configuration Migration</label>
 </PermissionSet>

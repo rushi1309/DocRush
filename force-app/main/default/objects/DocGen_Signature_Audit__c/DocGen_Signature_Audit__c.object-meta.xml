@@ -13,13 +13,13 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>ControlledByParent</externalSharingModel>
-    <label>Portwood Signature Audit</label>
+    <label>DocRush Signature Audit</label>
     <nameField>
         <displayFormat>AUD-{000000}</displayFormat>
         <label>Audit Number</label>
         <type>AutoNumber</type>
     </nameField>
-    <pluralLabel>Portwood Signature Audits</pluralLabel>
+    <pluralLabel>DocRush Signature Audits</pluralLabel>
     <searchLayouts />
     <sharingModel>ControlledByParent</sharingModel>
     <visibility>Public</visibility>

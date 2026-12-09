@@ -2,9 +2,9 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <isExposed>true</isExposed>
-    <masterLabel>Portwood: Sign in Flow</masterLabel>
+    <masterLabel>DocRush: Sign in Flow</masterLabel>
     <description
-    >Review and sign a Portwood signature request inside a Screen Flow, in the same tab, then continue the Flow once the signature is recorded. For signed-in users only; guests are refused.</description>
+    >Review and sign a DocRush signature request inside a Screen Flow, in the same tab, then continue the Flow once the signature is recorded. For signed-in users only; guests are refused.</description>
     <targets>
         <target>lightning__FlowScreen</target>
     </targets>

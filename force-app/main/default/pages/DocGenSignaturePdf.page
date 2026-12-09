@@ -2054,7 +2054,7 @@
                         document.title = (data && data.brandName) || 'Document Signature';
                         var header = document.getElementById('brand-header');
                         if (!header || !data) return;
-                        var name = data.brandName || 'Portwood';
+                        var name = data.brandName || 'DocRush';
                         var title = data.brandName || 'Document Signature';
                         var favicon = document.getElementById('brand-favicon');
                         if (favicon && data.brandLogoUrl) favicon.href = data.brandLogoUrl;
@@ -2140,7 +2140,7 @@
                                     return;
                                 }
                                 if (!placements.length) {
-                                    console.info('Portwood signing path: legacy; placements=0; located=0');
+                                    console.info('DocRush signing path: legacy; placements=0; located=0');
                                     return; // legitimate placement-less request
                                 }
                                 buildGuidedSpots(placements);
@@ -2217,7 +2217,7 @@
                             }
                         }
                         console.info(
-                            'Portwood signing path: guided; placements=' +
+                            'DocRush signing path: guided; placements=' +
                                 placements.length +
                                 '; located=' +
                                 spots.length
@@ -2884,7 +2884,7 @@
                                         var pages = doc.getPages();
                                         // Renders a DocuSign-style stamp card: an opaque backdrop +
                                         // brand border so it reads as a deliberate stamp, the drawn ink
-                                        // (signature or initials), and a "<labelLine> · Portwood"
+                                        // (signature or initials), and a "<labelLine> · DocRush"
                                         // footer. Whitespace-aware: it grows into whichever side of the
                                         // field line has more clearance (rect.clearAbove/clearBelow, from
                                         // the text layer) so it never covers the line above (body text)
@@ -2937,7 +2937,7 @@
                                             }
                                             var labelSize = 6.5,
                                                 brandSize = 6;
-                                            var brand = 'Portwood';
+                                            var brand = 'DocRush';
                                             var labelW = helv.widthOfTextAtSize(labelLine, labelSize);
                                             var brandW = helvBold.widthOfTextAtSize(brand, brandSize);
                                             var accent = 3;

@@ -52,7 +52,7 @@ global with sharing class DocGenPdfMergeFlowAction { // NOPMD AvoidGlobalModifie
     private static final Integer MAX_PARTS = 100;
 
     @InvocableMethod(
-        label='Portwood: Merge PDFs'
+        label='DocRush: Merge PDFs'
         description='Merge uploaded PDFs entirely in Salesforce, in the supplied ContentVersion ID order. Creates a new PDF File and returns its IDs. Enforces file access and Apex size limits; encrypted, signed and XFA PDFs are rejected.'
         category='Document Generation'
     )

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description
-    >For signed-in Experience Cloud users who sign a Portwood document in a Screen Flow (Portwood: Sign in Flow). Grants the signing endpoints and edit access to signing records. Assign to portal signers only; it does not grant access to the Flow itself.</description>
+    >For signed-in Experience Cloud users who sign a DocRush document in a Screen Flow (DocRush: Sign in Flow). Grants the signing endpoints and edit access to signing records. Assign to portal signers only; it does not grant access to the Flow itself.</description>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>Portwood Portal Signer</label>
+    <label>DocRush Portal Signer</label>
     <classAccesses>
         <apexClass>DocGenSignatureController</apexClass>
         <enabled>true</enabled>

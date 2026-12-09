@@ -138,7 +138,7 @@ function fontFamilyDisplayName(html) {
 }
 
 /**
- * Canvas editor — a Canva-style artboard for Portwood's Canvas template type.
+ * Canvas editor — a Canva-style artboard for DocRush's Canvas template type.
  *
  * DELIBERATELY NET NEW, not a mode inside docGenAdmin. That component is ~15k lines
  * built on treating a contenteditable DOM as the document, which is what produced the
@@ -1299,7 +1299,7 @@ export default class DocGenCanvas extends LightningElement {
             {
                 id: 'image',
                 label: 'Image',
-                title: 'Add an image from Portwood Assets',
+                title: 'Add an image from DocRush Assets',
                 action: 'tool',
                 d: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M8.5 9.5h.01'
             },
@@ -2839,7 +2839,7 @@ export default class DocGenCanvas extends LightningElement {
             });
             return res || none;
         } catch (e) {
-            console.warn('Portwood: chart preparation failed; falling back to the server path', e);
+            console.warn('DocRush: chart preparation failed; falling back to the server path', e);
             return none;
         }
     }
@@ -2940,7 +2940,7 @@ export default class DocGenCanvas extends LightningElement {
     }
 
     /**
-     * The library is the org's Portwood ASSETS, not org files or static resources.
+     * The library is the org's DocRush ASSETS, not org files or static resources.
      *
      * An asset is referenced by key, and `{%asset:<key>}` resolves to that asset's
      * latest version every time a document is generated — so replacing the logo in the

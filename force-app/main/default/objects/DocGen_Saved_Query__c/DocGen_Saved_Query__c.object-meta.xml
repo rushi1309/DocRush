@@ -14,12 +14,12 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>ControlledByParent</externalSharingModel>
-    <label>Saved Portwood Query</label>
+    <label>Saved DocRush Query</label>
     <nameField>
         <label>Query Label</label>
         <type>Text</type>
     </nameField>
-    <pluralLabel>Saved Portwood Queries</pluralLabel>
+    <pluralLabel>Saved DocRush Queries</pluralLabel>
     <searchLayouts />
     <sharingModel>ControlledByParent</sharingModel>
     <visibility>Public</visibility>

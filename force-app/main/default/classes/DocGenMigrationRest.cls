@@ -514,7 +514,7 @@ global with sharing class DocGenMigrationRest {
             String.isBlank(expectedKey) ||
             !Pattern.matches('[a-f0-9]{64}', expectedKey)
         ) {
-            throw new DocGenException('A valid font revision and Manage Portwood Fonts permission are required.');
+            throw new DocGenException('A valid font revision and Manage DocRush Fonts permission are required.');
         }
         return System.enqueueJob(
             new DocGenFontOperation(
@@ -588,7 +588,7 @@ global with sharing class DocGenMigrationRest {
 
     private static void createTemplate(Map<String, Object> payload) {
         if (payload.get('docgenExportVersion') != '1' || payload.get('templateFile') == null) {
-            throw new DocGenException('Expected a version 1 Portwood template export with an active file.');
+            throw new DocGenException('Expected a version 1 DocRush template export with an active file.');
         }
         Map<String, Object> template = (Map<String, Object>) payload.get('template');
         String apiName = template == null ? null : (String) template.get('API_Name__c');
@@ -629,7 +629,7 @@ global with sharing class DocGenMigrationRest {
     private static Boolean authorize() {
         // Class access is required by Salesforce in addition to this custom permission.
         if (UserInfo.getUserType() == 'Guest' || !FeatureManagement.checkPermission('Migrate_DocGen_Configuration')) {
-            reject(403, 'The Portwood configuration migration permission is required.');
+            reject(403, 'The DocRush configuration migration permission is required.');
             return false;
         }
         return true;
