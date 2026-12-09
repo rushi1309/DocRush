@@ -12,8 +12,6 @@
             <meta charset="utf-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <title>DocRush User Guide</title>
-            <meta http-equiv="refresh" content="0; url=https://portwood.dev/guide" />
-            <link rel="canonical" href="https://portwood.dev/guide" />
             <style>
                 body {
                     margin: 0;
@@ -79,12 +77,12 @@
         </head>
         <body>
             <div class="card">
-                <h1>The DocRush User Guide has moved</h1>
+                <h1>DocRush User Guide</h1>
                 <p>
-                    Setup walkthroughs, merge-tag syntax, e-signature configuration, PDF features, Flow integration, and
-                    troubleshooting now live on the web — always up to date with the latest release.
+                    The full user guide is coming soon. For help with setup, templates, e-signatures or Flows,
+                    send us an email and we will get back to you.
                 </p>
-                <a class="cta" href="https://portwood.dev/guide">Open the User Guide ↗</a>
+                <a class="cta" href="mailto:rushidesai7355@gmail.com?subject=DocRush%20help">Email us</a>
                 <p class="fineprint">
                     Need implementation help or training? Visit
                     <a href="https://portwood.dev/support">portwood.dev/support</a>.

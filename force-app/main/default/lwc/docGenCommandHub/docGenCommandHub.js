@@ -35,7 +35,7 @@ export default class DocGenCommandHub extends LightningElement {
     }
 
     get communityUrl() {
-        return 'https://portwood.dev/community?view=signup&orgId=' + this.communityOrgId;
+        return '';
     }
 
     get isTemplates() {
