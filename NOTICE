@@ -1,0 +1,19 @@
+﻿DocRush
+Copyright 2026 Rushi Desai
+
+This product is a modified version of Portwood
+(https://github.com/Portwood-Global-Solutions/Portwood),
+Copyright Portwood LLC, licensed under the Apache License,
+Version 2.0 (see the LICENSE file).
+
+Changes made in this version:
+- Removed the "portwoodglobal" namespace dependency; this version is built and
+  distributed as an independent package.
+- Renamed user-facing labels, descriptions and messages from Portwood to DocRush.
+- Replaced logos and removed links to Portwood websites and services.
+- Replaced support and contact details.
+
+This product is not affiliated with, endorsed by, or sponsored by Portwood
+Global Solutions.
+
+This product includes third-party software. See THIRD-PARTY-NOTICES.md.
