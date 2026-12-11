@@ -1,18 +1,19 @@
 {
   "packageDirectories": [
     {
-      "versionName": "v1.0.0",
-      "versionNumber": "1.0.0.NEXT",
+      "versionName": "ver 0.1",
+      "versionNumber": "0.1.0.NEXT",
       "path": "force-app",
-      "default": true,
-      "definitionFile": "config/build-def.json",
+      "default": false,
       "package": "DocRush",
-      "versionDescription": "Document generation for Salesforce: build templates, merge record data into PDF, Word, Excel and PowerPoint documents, and collect e-signatures. Derived from Portwood (Apache-2.0)."
+      "versionDescription": ""
     }
   ],
   "name": "DocRush",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "66.0",
-  "packageAliases": {}
+  "packageAliases": {
+    "DocRush": "0HogK0000006FyrSAE"
+  }
 }
