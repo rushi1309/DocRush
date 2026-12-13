@@ -21,6 +21,4 @@ If your administrator has already supplied **Guide · Try a document design**, c
 
 In the `sandbox-flow` directory, an administrator can deploy the included draft with `sf project deploy start --source-dir force-app --target-org YOUR_SANDBOX`. Supply at least one active HTML template. Use `Guide364_Studio_field_quote`, `Guide364_Studio_renewal_brief` or `Guide364_Studio_service_sheet` for its API name, matching the filename. In **Setup → Flows** open **Guide · Try a document design**, select **Debug**, choose the matching design, then select **Generate PDF**. The three plain-text resources already hold the corresponding JSON.
 
-This practice Flow was written for the namespaced Portwood package. If its files contain `portwoodglobal__` or `portwoodglobal.` prefixes, remove them before deploying, because DocRush has no namespace.
-
 The quote uses prepared CPQ-style data. Your org supplies priced lines grouped by their real parent and keeps recurring fees, options and one-time amounts distinct. For the renewal brief, keep `HasUsage` and `AtTarget` consistent with the figures. A work-order QR contains an offline identifier. Test its printed size on the intended stock.

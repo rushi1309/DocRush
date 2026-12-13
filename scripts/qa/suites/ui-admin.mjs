@@ -38,8 +38,8 @@ import { launch, login, openTab, inPage, HIT_TEST } from '../lib/browser.mjs';
 import { runAnonymous, debugLines } from '../lib/sf.mjs';
 import { check, skip, suiteResult, SEVERITY } from '../lib/report.mjs';
 
-const APP = 'portwoodglobal__DocGen_Template_Manager';
-const HUB = 'portwoodglobal__DocGen_Command_Hub';
+const APP = 'DocGen_Template_Manager';
+const HUB = 'DocGen_Command_Hub';
 const PREFIX = 'QAUI-';
 
 const msg = (e) => String((e && e.message) || e).slice(0, 200);

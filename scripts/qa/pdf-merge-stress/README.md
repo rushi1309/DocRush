@@ -31,7 +31,7 @@ test verification; the server-side merger itself makes no external callouts.
    `DocGenPdfMerger`, and `DocGenPdfMergeFlowAction` already deployed. Copy the
    harness `.cls` and `.cls-meta.xml` into a temporary Salesforce DX project's
    `force-app/main/default/classes` directory, and deploy that temporary project
-   to the scratch org. Do not add this REST endpoint to the managed package.
+   to the scratch org. Do not add this REST endpoint to the package.
 2. Create a Python virtual environment with `pypdf`, `pikepdf`, `reportlab`, and
    `Pillow`. The test run used `.tmp/pdf-venv` with pypdf 6.21.0, pikepdf 10.17.0,
    ReportLab 5.0.1, and Pillow 12.3.0.

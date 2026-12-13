@@ -5,18 +5,18 @@
   library, and it is what #174 trimmed this directory down to.
 
   NOT publishable, and restored since: install/, seed/, reset/, schema/. These
-  are org-specific internal tooling — they build a demo org for us to show
-  customers, and they are useless to anyone else. They live here rather than
-  under scripts/ only because install.mjs resolves template bodies relative to
-  this directory. Driven by scripts/demo/setup-demo.sh; excluded from anything
-  published.
+  are org-specific internal tooling — they build a demo org for showing the
+  product to customers, and they are useless to anyone else. They live here
+  rather than under scripts/ only because install.mjs resolves template bodies
+  relative to this directory. Driven by scripts/demo/setup-demo.sh; excluded
+  from anything published.
 -->
 
-# Portwood DocGen — Example Template Library
+# DocRush — Example Template Library
 
-A set of **ready-to-adapt HTML document templates** for **Portwood DocGen**,
+A set of **ready-to-adapt HTML document templates** for **DocRush**,
 spanning 9 industries. Use them as starting points for your own templates: copy a
-body, point it at your own object/fields, and load it into the DocGen Template
+body, point it at your own object/fields, and load it into the DocRush Template
 Builder.
 
 > These are **example template bodies**, not an installer. They show real-world
@@ -28,14 +28,15 @@ Builder.
 ## How to use a template
 
 1. Open one of the `.html` files under `html/<industry>/` and review the layout.
-2. In DocGen, create a new template (HTML output) and paste the body in.
+2. In DocRush, create a new template (HTML output) and paste the body in.
 3. Replace the merge tags (`{Field}`, `{#ChildRelationship}…{/ChildRelationship}`,
    `{@Signature_*}`, chart tags, etc.) with your own object's fields and
    relationships.
 4. Set the template's base object, query config, and a test record, then generate.
 
-The tags used here are documented in the main DocGen User Guide; field/relationship
-authoring rules specific to these examples are in `DATA-DICTIONARY.md`.
+The tags used here are documented in the main DocRush User Guide (`UserGuide.md`
+in the repository root); field/relationship authoring rules specific to these
+examples are in `DATA-DICTIONARY.md`.
 
 ---
 

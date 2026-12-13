@@ -2,6 +2,8 @@
 
 This subscriber project lets one signed-in person prepare and open a practice agreement. The screen publishes a platform event. A second Flow creates the DocRush request and writes the result to a private receipt. The same screen interview reads that receipt and uses Salesforce's standard **Open a Page** action to open the signer's URL. A third Flow clears that URL after the handoff window.
 
+> **Adapt before use.** This sample was written for the namespaced Portwood package. DocRush has no namespace, so the Flow and object files in this project may still contain `portwoodglobal__` or `portwoodglobal.` prefixes (on the signature request object, the signer type and the signature actions). Search the project for `portwoodglobal`, remove each prefix, and confirm the Flows open in Flow Builder before you deploy.
+
 This sample starts with a signed-in user. A public signing page also needs its guest user configured; see the signature setup in the [UserGuide](../../UserGuide.md). Adjust that relative link to wherever this folder sits in your repository.
 
 ## Install this optional project in a sandbox
