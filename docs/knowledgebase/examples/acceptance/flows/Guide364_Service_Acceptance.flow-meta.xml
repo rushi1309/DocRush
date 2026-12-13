@@ -6,7 +6,7 @@
         <label>Create signature request</label>
         <locationX>480</locationX>
         <locationY>499</locationY>
-        <actionName>portwoodglobal__DocGenSignatureFlowAction</actionName>
+        <actionName>DocGenSignatureFlowAction</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Choose_Route</targetReference>
@@ -199,7 +199,7 @@
             <name>Is_Signed</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request_Status.portwoodglobal__Status__c</leftValueReference>
+                <leftValueReference>Request_Status.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Signed</stringValue>
@@ -214,7 +214,7 @@
             <name>Is_Declined</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request_Status.portwoodglobal__Status__c</leftValueReference>
+                <leftValueReference>Request_Status.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Declined</stringValue>
@@ -229,7 +229,7 @@
             <name>Is_Cancelled</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request_Status.portwoodglobal__Status__c</leftValueReference>
+                <leftValueReference>Request_Status.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Cancelled</stringValue>
@@ -296,7 +296,7 @@
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>portwoodglobal__DocGen_Signature_Request__c</object>
+        <object>DocGen_Signature_Request__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <screens>
@@ -347,7 +347,7 @@
         </fields>
         <fields>
             <name>Signing</name>
-            <extensionName>portwoodglobal:docGenFlowSigner</extensionName>
+            <extensionName>c:docGenFlowSigner</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>signerUrls</name>
@@ -473,7 +473,7 @@
     </variables>
     <variables>
         <name>person</name>
-        <apexClass>portwoodglobal__DocGenSigner</apexClass>
+        <apexClass>DocGenSigner</apexClass>
         <dataType>Apex</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -481,7 +481,7 @@
     </variables>
     <variables>
         <name>signers</name>
-        <apexClass>portwoodglobal__DocGenSigner</apexClass>
+        <apexClass>DocGenSigner</apexClass>
         <dataType>Apex</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>

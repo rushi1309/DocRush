@@ -111,14 +111,14 @@
             <name>Done</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request.portwoodglobal__Status__c</leftValueReference>
+                <leftValueReference>Request.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Signed</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>Request.portwoodglobal__Protected_Signed_Content_Document_Id__c</leftValueReference>
+                <leftValueReference>Request.Protected_Signed_Content_Document_Id__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -133,7 +133,7 @@
             <name>Making_File</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request.portwoodglobal__Status__c</leftValueReference>
+                <leftValueReference>Request.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Signed</stringValue>
@@ -148,7 +148,7 @@
             <name>Declined</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request.portwoodglobal__Status__c</leftValueReference>
+                <leftValueReference>Request.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Declined</stringValue>
@@ -163,7 +163,7 @@
             <name>Revoked</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request.portwoodglobal__Status__c</leftValueReference>
+                <leftValueReference>Request.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Cancelled</stringValue>
@@ -178,7 +178,7 @@
             <name>Timed_Out</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Request.portwoodglobal__Expires_At__c</leftValueReference>
+                <leftValueReference>Request.Expires_At__c</leftValueReference>
                 <operator>LessThan</operator>
                 <rightValue>
                     <elementReference>$Flow.CurrentDateTime</elementReference>
@@ -317,7 +317,7 @@
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>portwoodglobal__DocGen_Signature_Request__c</object>
+        <object>DocGen_Signature_Request__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <screens>

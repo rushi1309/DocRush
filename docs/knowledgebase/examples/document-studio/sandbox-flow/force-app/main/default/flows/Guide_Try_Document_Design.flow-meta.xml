@@ -5,7 +5,7 @@
         <label>Generate the selected design</label>
         <locationX>480</locationX>
         <locationY>644</locationY>
-        <actionName>portwoodglobal__DocGenFlowAction</actionName>
+        <actionName>DocGenFlowAction</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Generated</targetReference>

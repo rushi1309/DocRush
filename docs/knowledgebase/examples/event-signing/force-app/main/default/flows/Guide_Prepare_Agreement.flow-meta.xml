@@ -6,7 +6,7 @@
         <label>Create signature request</label>
         <locationX>480</locationX>
         <locationY>934</locationY>
-        <actionName>portwoodglobal__DocGenSignatureFlowAction</actionName>
+        <actionName>DocGenSignatureFlowAction</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Prepared</targetReference>
@@ -388,7 +388,7 @@
     <status>Draft</status>
     <variables>
         <name>Person</name>
-        <apexClass>portwoodglobal__DocGenSigner</apexClass>
+        <apexClass>DocGenSigner</apexClass>
         <dataType>Apex</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -396,7 +396,7 @@
     </variables>
     <variables>
         <name>People</name>
-        <apexClass>portwoodglobal__DocGenSigner</apexClass>
+        <apexClass>DocGenSigner</apexClass>
         <dataType>Apex</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
